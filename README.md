@@ -19,3 +19,9 @@ _Los diferentes productos están categorizados en sus respectivos **tags** y/o *
 2. Mostrar la configuración de red
 3. Seleccionar un adaptador de red
 4. Comprobar el DNS más rápido
+
+## Producto 4
+
+1. Elegir uno de los adaptadores de red del sistema
+  1. Obtener los datos: IP, máscara, puerta de enlace, DNS primario
+  2. Obtener métricas: Velocidad media de respuesta y saltos (detallando IPs de cada salto)

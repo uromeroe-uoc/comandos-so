@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<datos>
+  <autor>Unai Romero Espinosa</autor>
+  <generado>S2617-1 2026-12-02</generado>
+  <adaptador index="10" nombre="Realtek PCIe GbE Family Controller">
+    <ip>192.168.0.198</ip>
+    <mascara>255.255.255.0</mascara>
+    <puerta_enlace>192.168.0.1</puerta_enlace>
+    <dns_primario>1.1.1.1</dns_primario>
+    <velocidad_respuesta>12</velocidad_respuesta>
+    <saltos total="10">
+      <salto numero="1" ip="192.168.0.1" />
+      <salto numero="2" ip="192.168.7.1" />
+      <salto numero="3" ip="" />
+      <salto numero="4" ip="81.41.229.233" />
+      <salto numero="5" ip="" />
+      <salto numero="6" ip="" />
+      <salto numero="7" ip="216.184.113.248" />
+      <salto numero="8" ip="81.173.106.39" />
+      <salto numero="9" ip="188.114.108.65" />
+      <salto numero="10" ip="1.1.1.1" />
+    </saltos>
+  </adaptador>
+</datos>

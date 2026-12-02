@@ -1,49 +1,32 @@
+from datetime import datetime
 import os
-import csv
+import xml.etree.ElementTree as ET
 
-def leer_lineas(ruta_archivo):
+def guardar_xml(ruta_archivo, datos):
     """
-    Función que lee las lineas de un archivo y las devuelve en un array.   
+    Función para guardar los datos de un adaptador en un archivo XML.
     """
-
+    
     # Convertir la ruta en ruta absoluta
     ruta_archivo = os.path.abspath(ruta_archivo)
 
-    # Abrir el archivo en modo lectura y poner cada linea en el array
-    lineas = []
-    archivo = open(ruta_archivo, "r") 
-    for linia in archivo:
-        lineas.append(linia.strip()) # .strip elimina caracteres de lineas nuevas
+    # Definir la estructura del XML
+    raiz = ET.Element("datos")
 
-    archivo.close()
+    ET.SubElement(raiz, "autor").text = "Unai Romero Espinosa"
+    ET.SubElement(raiz, "generado").text = f"S2617-1 {datetime.today().strftime('%Y-%m-%d')}"
 
-    return lineas
+    adaptador = ET.SubElement(raiz, "adaptador", index=str(datos['idx']), nombre=str(datos['nombre']))
+    ET.SubElement(adaptador, "ip").text = str(datos['ip'])
+    ET.SubElement(adaptador, "mascara").text = str(datos['mascara'])
+    ET.SubElement(adaptador, "puerta_enlace").text = str(datos['puerta_enlace'])
+    ET.SubElement(adaptador, "dns_primario").text = str(datos['dns_primario'])
+    ET.SubElement(adaptador, "velocidad_respuesta").text = str(datos['velocidad'])
 
-def escribir_lineas(lineas, ruta_archivo):
-    """
-    Función para escribir datos en un archvio.   
-    `lineas` debe ser un array de texto (`string[]`)
-    `ruta_archivo` debe ser un string con la ruta al archivo donde se escribiran las lineas
-    """
+    saltos = ET.SubElement(adaptador, "saltos", total=str(len(datos['saltos'])))
+    for num, ip in datos['saltos']:
+        ET.SubElement(saltos, "salto", numero=str(num), ip=ip or "")
 
-    # Convertir la ruta en ruta absoluta
-    ruta_archivo = os.path.abspath(ruta_archivo)
-
-    # Guardar los datos en el archivo
-    with open(ruta_archivo, "w", encoding="utf-8", newline="") as f:
-        texto = "\n".join(lineas) + "\n" # Para que cada linea del array no necesite '\n' al final
-        f.write(texto)
-
-def escribir_csv(dict, ruta_archivo):
-    """
-    Función que guarda los datos en formato `dict` en un archivo.
-    """
-
-    # Convertir la ruta en ruta absoluta
-    ruta_archivo = os.path.abspath(ruta_archivo)
-
-    # Guardar los datos en el archivo
-    with open(ruta_archivo, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=dict[0].keys())
-        writer.writeheader()
-        writer.writerows(dict)
+    arbol = ET.ElementTree(raiz)
+    ET.indent(arbol)
+    arbol.write(ruta_archivo, encoding="utf-8", xml_declaration=True)

@@ -20,58 +20,51 @@ def obtener_adaptadores():
     filas = csv.DictReader(res.stdout.splitlines())
     return list(filas)
 
-def medir_tiempo_ip(ip, veces=5):
+def obtener_mascara(InterfaceIndex):
     """
-    Mide la latencia a una IP con 'veces' pings.
-    Descarta el valor más alto y promedia los restantes.
-    Devuelve None si no responden todos los pings.
+    Funcion para obtener la mascara de subred de un adaptador de red.
     """
 
-    # Ejecutar el comando
-    res = subprocess.run(["ping", "-n", str(veces), ip], capture_output=True, text=True)
+    comando = f'(Get-CimInstance Win32_NetworkAdapterConfiguration -Filter "InterfaceIndex={InterfaceIndex}").IPSubnet[0]'
+    res = subprocess.run(["powershell", "-Command", comando], capture_output=True, text=True)
 
-    # Encontrar los tiempos en la salida. Independientemente del idioma (fuente: Claude Sonnet 5.5)
-    tiempos = [int(t) for t in re.findall(r"(?:tiempo|time)[=<](\d+)", res.stdout)]
+    mascara = res.stdout.strip()
+    if res.returncode != 0 or not mascara:
+        return None
 
-    # Si no responden todos los paquetes, no devolver nada
-    if len(tiempos) < veces:
-        return None 
+    return mascara
 
-    # Descartar el más alto y devolver el promeido restante
-    tiempos.remove(max(tiempos))
-    return sum(tiempos) / len(tiempos)
-
-def contar_saltos(ip):
+def velocidad_media(ip_dns):
     """
-    Funcion que cuenta los saltos para llegar a una IP.
-    Devuelve los saltos o None según el resultado.
+    Funcion para obtener la velocidad media de respuesta de un servidor DNS.
     """
 
-    res = subprocess.run(["tracert", "-d", "-h", "30", "-w", "1000", ip], capture_output=True, text=True)
+    res = subprocess.run(["ping", ip_dns], capture_output=True, text=True)
 
-    saltos = None
-    for l in res.stdout.splitlines():
+    lineas = res.stdout.strip().splitlines()
+    captura = lineas[-1]
+
+    m = re.search(r"(?:Average|Media) = (\d+)ms", captura)
+    promedio = int(m.group(1)) if m else None
+
+    return promedio
+
+def obtener_saltos(ip_dns):
+    """
+    Funcion para obtener los saltos para llegar a una ip, junto con el numero de salto y la IP por la que pasa cada salto.
+    """
+
+    res = subprocess.run(["tracert", "-d", ip_dns], capture_output=True, text=True)
+
+    saltos = []
+    for l in res.stdout.strip().splitlines():
         m = re.match(r"^\s*(\d+)\s", l)
-        if m and l.split()[-1] == ip:
-            saltos = int(m.group(1))
+        if not m:
+            continue
+
+        ip_m = re.search(r"(\d{1,3}(?:\.\d{1,3}){3})\s*$", l)
+        salto = int(m.group(1))
+        ip = ip_m.group(1) if ip_m else None
+        saltos.append([salto, ip])
 
     return saltos
-
-def asignar_dns(adaptador, ip):
-    """
-    Configura el DNS de un adaptador de red.
-    """
-
-    idx = adaptador["InterfaceIndex"]
-    interno = f"Set-DnsClientServerAddress -InterfaceIndex {idx} -ServerAddresses {ip} -ErrorAction Stop"
-
-    comando = (
-        "$p = Start-Process powershell -Verb RunAs -Wait -PassThru "
-        f"-ArgumentList '-NoProfile','-Command','{interno}'; "
-        "exit $p.ExitCode"
-    )
-
-    res = subprocess.run(["powershell", "-NoProfile", "-Command", comando],
-                         capture_output=True, text=True)
-
-    return res.returncode == 0
