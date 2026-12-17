@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="es">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Visualizador de XML</title>
+        <meta name="author" content="Unai Romero Espinosa" />
+        <meta
+            name="description"
+            content="Producto 5. Transformación de un archivo HTML mediante una hoja de estilo CSS con JAVASCRIPT"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+        <main>
+            <h1>Visualizador de XML</h1>
+
+            <h2>Archivo</h2>
+            <label class="dropzone" id="dropzone">
+                <input
+                    type="file"
+                    id="input-archivo"
+                    accept=".xml,text/xml,application/xml"
+                />
+                <span id="texto-dropzone" class="dz-nombre"
+                    >Arrastra un archivo XML aquí o haz clic para
+                    seleccionarlo</span
+                >
+                <small id="info-dropzone" class="dz-info"></small>
+            </label>
+            <button type="button" class="boton" onclick="procesarArchivo()">
+                Procesar
+            </button>
+            <p id="alertas"></p>
+
+            <section id="datos-documento" class="escondido">
+                <h2>Datos del documento</h2>
+
+                <div class="tarjetas">
+                    <div class="tarjeta" id="metadatos">
+                        <h3>Metadatos</h3>
+                        <p>
+                            <b>Fecha de creación</b><span id="generado"></span>
+                        </p>
+                        <p><b>Autor</b><span id="autor"></span></p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Adaptador</h3>
+                        <p><b>Nombre</b><span id="nombre-adaptador"></span></p>
+                        <ul>
+                            <li><b>IP</b><span id="ipv4"></span></li>
+                            <li><b>Máscara</b><span id="mascara"></span></li>
+                            <li>
+                                <b>Puerta de enlace</b
+                                ><span id="gateway"></span>
+                            </li>
+                            <li><b>DNS primario</b><span id="dns"></span></li>
+                        </ul>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>DNS</h3>
+                        <p><b>IP</b><span id="ipv4-dns"></span></p>
+                        <p>
+                            <b>Velocidad de respuesta (ms)</b
+                            ><span id="velocidad-dns"></span>
+                        </p>
+                    </div>
+
+                    <div class="tarjeta">
+                        <h3>Saltos hacia el DNS</h3>
+                        <p>
+                            <b>Total de saltos</b
+                            ><span id="total-saltos"></span>
+                        </p>
+                        <ul id="lista-saltos-dns"></ul>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <script src="script.js" defer></script>
+    </body>
+</html>

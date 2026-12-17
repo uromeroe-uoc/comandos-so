@@ -4,7 +4,7 @@ _Los diferentes productos están categorizados en sus respectivos **tags** y/o *
 
 ## Producto 1
 
-1. Entorno con .venv, extensiones  debugger
+1. Entorno con .venv, extensiones debugger
 
 ## Producto 2
 
@@ -23,5 +23,9 @@ _Los diferentes productos están categorizados en sus respectivos **tags** y/o *
 ## Producto 4
 
 1. Elegir uno de los adaptadores de red del sistema
-  1. Obtener los datos: IP, máscara, puerta de enlace, DNS primario
-  2. Obtener métricas: Velocidad media de respuesta y saltos (detallando IPs de cada salto)
+1. Obtener los datos: IP, máscara, puerta de enlace, DNS primario
+1. Obtener métricas: Velocidad media de respuesta y saltos (detallando IPs de cada salto)
+
+## Producto 5
+
+Importar el documento XML anterior en una página HTML para visualizar sus datos.
